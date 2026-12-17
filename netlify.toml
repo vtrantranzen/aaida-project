@@ -1,0 +1,10 @@
+# Netlify config for AAIDA: static single-file app, no build step
+[build]
+  publish = "."
+  command = ""
+
+# Serve the app at the site root
+[[redirects]]
+  from = "/"
+  to = "/AAIDA_MVP06_2026-06-15.html"
+  status = 200
