@@ -8,7 +8,34 @@
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"/>
   <meta name="apple-mobile-web-app-title" content="AAIDA"/>
   <meta name="theme-color" content="#1a1208"/>
-  <title>AAIDA MVP06 — TCM Clinical Assistant</title>
+  <title>AAIDA — Free TCM Pattern Diagnosis &amp; Acupuncture Tool</title>
+  <!-- SEO (search engines and link previews) -->
+  <meta name="description" content="Free, open-source TCM clinical assistant: find patterns from symptoms, get acupuncture point protocols and patient reports. English, Vietnamese, French, Chinese."/>
+  <link rel="canonical" href="https://aaida-tcm.netlify.app/"/>
+  <meta name="robots" content="index, follow"/>
+  <!-- Google Search Console: replace this comment with the verification tag Google gives you,
+       e.g. <meta name="google-site-verification" content="XXXXXXXX"/> -->
+  <meta property="og:type" content="website"/>
+  <meta property="og:site_name" content="AAIDA"/>
+  <meta property="og:title" content="AAIDA — Free TCM Pattern Diagnosis &amp; Acupuncture Tool"/>
+  <meta property="og:description" content="Free, open-source TCM clinical assistant: find patterns from symptoms, get acupuncture point protocols and patient reports. English, Vietnamese, French, Chinese."/>
+  <meta property="og:url" content="https://aaida-tcm.netlify.app/"/>
+  <meta name="twitter:card" content="summary"/>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "AAIDA — Acupuncture AI Diagnosis Assistant",
+    "url": "https://aaida-tcm.netlify.app/",
+    "description": "Free, open-source TCM clinical assistant: find patterns from symptoms, get acupuncture point protocols and patient reports. English, Vietnamese, French, Chinese.",
+    "applicationCategory": "HealthApplication",
+    "operatingSystem": "Any (web browser)",
+    "inLanguage": ["en", "vi", "fr", "zh"],
+    "isAccessibleForFree": true,
+    "license": "https://opensource.org/licenses/MIT",
+    "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" }
+  }
+  </script>
   <link rel="preconnect" href="https://fonts.googleapis.com"/>
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
   <style>
@@ -26,6 +53,7 @@
       font-family:Georgia,serif;margin-bottom:8px}
     #splash .sub{color:#b5872a;font-size:11px;letter-spacing:.18em;
       text-transform:uppercase;margin-bottom:6px}
+    #splash .intro{color:#c9b98f;font-size:13px;line-height:1.6;max-width:460px;margin-top:18px;font-family:Georgia,serif}
     #splash .tagline{color:#4a4030;font-size:11px;letter-spacing:.1em;text-transform:uppercase}
     #splash .bar{width:160px;height:1px;background:#5a4520;border-radius:1px;margin-top:36px}
     #splash .bar i{display:block;height:100%;background:#b5872a;border-radius:1px;
@@ -44,11 +72,19 @@
 </head>
 <body>
 
+<noscript>
+  <div style="max-width:640px;margin:40px auto;padding:0 20px;font-family:Georgia,serif;color:#3d2e14">
+    <h1>AAIDA — Acupuncture AI Diagnosis Assistant</h1>
+    <p>AAIDA is a free, open-source Traditional Chinese Medicine (TCM) clinical assistant for students and practitioners. Enter a patient's symptoms to find likely TCM patterns, then get acupuncture point protocols and a printable clinical report. Available in English, Tiếng Việt, Français and 中文.</p>
+    <p>107 patterns · 653 symptomatic protocols · 183 findings. Please enable JavaScript to use the app.</p>
+  </div>
+</noscript>
 <div id="splash">
   <div class="ch">针</div>
   <h1>AAIDA</h1>
   <p class="sub">Acupuncture AI Diagnosis Assistant</p>
   <p class="tagline">Traditional Chinese Medicine · Clinical Support</p>
+  <p class="intro">AAIDA is a free, open-source Traditional Chinese Medicine (TCM) clinical assistant for students and practitioners. Enter a patient's symptoms to find likely TCM patterns, then get acupuncture point protocols and a printable clinical report. Available in English, Tiếng Việt, Français and 中文.</p>
   <div id="splash-loading" class="bar"><i></i></div>
   <button id="enter-btn" onclick="enterApp()">Enter</button>
   <p id="splash-version">107 patterns · 653 symptomatic protocols · 183 findings</p>
@@ -4899,6 +4935,13 @@ function LanguageSelector({ onSelect }) {
       letterSpacing:".04em",margin:"0 0 4px"}}, "AAIDA"),
     React.createElement('div', {style:{color:"var(--muted)",fontSize:13,marginBottom:32,
       letterSpacing:".06em"}}, "Acupuncture AI Diagnosis Assistant"),
+    React.createElement('p', {style:{color:"#c9b98f",fontSize:13,lineHeight:1.6,maxWidth:440,
+      margin:"-20px 0 28px"}}, ({
+        EN:"A free, open-source TCM clinical assistant for students and practitioners: find TCM patterns from symptoms, get acupuncture point protocols and print clinical reports.",
+        VN:"Trợ lý lâm sàng Đông y miễn phí, mã nguồn mở dành cho sinh viên và thầy thuốc: tìm thể bệnh từ triệu chứng, gợi ý phác đồ huyệt châm cứu và in báo cáo lâm sàng.",
+        FR:"Un assistant clinique de MTC gratuit et open source pour étudiants et praticiens : identifier les syndromes à partir des symptômes, obtenir des protocoles de points d'acupuncture et imprimer des rapports cliniques.",
+        ZH:"免费开源的中医临床辅助工具，面向学生和医师：根据症状辨证，获取针灸选穴方案，并打印临床报告。"
+      })[chosen] || ""),
     React.createElement('p', {style:{color:"#d4b96a",fontSize:16,fontWeight:600,marginBottom:8}},
       lbl("selectLang")),
     React.createElement('p', {style:{color:"var(--muted)",fontSize:12,marginBottom:24}},

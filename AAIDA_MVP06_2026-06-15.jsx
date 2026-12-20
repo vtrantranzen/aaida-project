@@ -4803,6 +4803,13 @@ function LanguageSelector({ onSelect }) {
       letterSpacing:".04em",margin:"0 0 4px"}}, "AAIDA"),
     React.createElement('div', {style:{color:"var(--muted)",fontSize:13,marginBottom:32,
       letterSpacing:".06em"}}, "Acupuncture AI Diagnosis Assistant"),
+    React.createElement('p', {style:{color:"#c9b98f",fontSize:13,lineHeight:1.6,maxWidth:440,
+      margin:"-20px 0 28px"}}, ({
+        EN:"A free, open-source TCM clinical assistant for students and practitioners: find TCM patterns from symptoms, get acupuncture point protocols and print clinical reports.",
+        VN:"Trợ lý lâm sàng Đông y miễn phí, mã nguồn mở dành cho sinh viên và thầy thuốc: tìm thể bệnh từ triệu chứng, gợi ý phác đồ huyệt châm cứu và in báo cáo lâm sàng.",
+        FR:"Un assistant clinique de MTC gratuit et open source pour étudiants et praticiens : identifier les syndromes à partir des symptômes, obtenir des protocoles de points d'acupuncture et imprimer des rapports cliniques.",
+        ZH:"免费开源的中医临床辅助工具，面向学生和医师：根据症状辨证，获取针灸选穴方案，并打印临床报告。"
+      })[chosen] || ""),
     React.createElement('p', {style:{color:"#d4b96a",fontSize:16,fontWeight:600,marginBottom:8}},
       lbl("selectLang")),
     React.createElement('p', {style:{color:"var(--muted)",fontSize:12,marginBottom:24}},

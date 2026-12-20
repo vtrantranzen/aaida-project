@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://aaida-tcm.netlify.app/sitemap.xml
