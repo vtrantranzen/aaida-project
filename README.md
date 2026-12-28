@@ -51,8 +51,8 @@ their own clinical judgment.
 - 🌍 **Four languages** — English · Tiếng Việt · Français · 中文简体
 - 🧠 **Language-agnostic matching** — type your complaint 
   in any language, AAIDA finds the right patterns
-- 📋 **111 TCM patterns** with full multilingual names
-- 🔍 **715 symptomatic patterns** with acupuncture points
+- 📋 **107 TCM patterns** with full multilingual names
+- 🔍 **1,078 symptomatic patterns** with acupuncture points
 - 📄 **PDF clinical report** — multilingual, printable
 - 🔒 **100% local** — no account, no server, no data sent anywhere
 - 📱 **Works on all devices** — mobile, tablet, desktop
@@ -69,15 +69,20 @@ Simply visit https://aaida-tcm.netlify.app
 Download `AAIDA_MVP06_2026-06-15.html` and open it 
 in any modern browser. That's it.
 
+**Offline use:** the live app keeps working without internet after 
+one online visit. When you host it yourself, keep `sw.js` at the site 
+root, next to the HTML file. A downloaded copy also opens offline, 
+but exporting to Excel then needs internet.
+
 ---
 
 ## Clinical Database
 
 | Content | Count |
 |---|---|
-| TCM Patterns | 111 |
-| Clinical Findings | 182 |
-| Symptomatic Patterns | 715 |
+| TCM Patterns | 107 |
+| Clinical Findings | 198 |
+| Symptomatic Patterns | 1,078 |
 | Languages | 4 (EN/VN/FR/ZH) |
 | Treatment Principles | 80 patterns covered |
 
