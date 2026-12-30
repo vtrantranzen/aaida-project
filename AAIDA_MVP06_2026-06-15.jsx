@@ -18,7 +18,7 @@
  * Single-file PWA — bundle via esbuild after JSX compilation
  * 
  * © 2026 Viet Tran — Free for educational use
- * aaida-tcm.netlify.app
+ * aaida.tranzenstudio.com
  */
 
 // ═══════════════════════════════════════════════════════════════════════════
@@ -4255,9 +4255,9 @@ function downloadFile(filename, content, mimeType) {
   document.body.removeChild(a); URL.revokeObjectURL(url);
 }
 
-function exportJSON(store) {
+function exportJSON(store, userDB) {
   const ts   = new Date().toISOString().slice(0,10);
-  const data = { exportDate: ts, version: "MVP05", patients: store.patients, intakes: store.intakes };
+  const data = { exportDate: ts, version: "MVP05", patients: store.patients, intakes: store.intakes, userDB };
   downloadFile(`AAIDA_Backup_${ts}.json`, JSON.stringify(data, null, 2), 'application/json');
 }
 
@@ -4365,7 +4365,7 @@ function exportExcel(store) {
   }
 }
 
-function Settings({ store, onClear, onImport }) {
+function Settings({ store, userDB, onClear, onImport }) {
   const [showDisclaimer, setShowDisclaimer] = useState(false);
   return (
     React.createElement('div', { className: "fu",}
@@ -4483,8 +4483,8 @@ function Settings({ store, onClear, onImport }) {
         , React.createElement('div', { className: "card-hd", style:{marginTop:8,marginBottom:6}}, React.createElement('span', { className: "pip",}), t("backupRestore") )
         , React.createElement('div', { style:{display:"flex",gap:8,flexWrap:"wrap",marginBottom:12}},
           React.createElement('button', { className: "btn btn-primary btn-sm",
-            onClick: ()=>exportJSON(store),
-            title:"Download a full JSON backup of all patients and intakes"
+            onClick: ()=>exportJSON(store, userDB),
+            title:"Download a full JSON backup of all patients, intakes and custom Admin entries"
           }, t("exportJSON")),
           React.createElement('label', { className: "btn btn-primary btn-sm",
             style:{cursor:"pointer",margin:0},
@@ -4495,7 +4495,7 @@ function Settings({ store, onClear, onImport }) {
               onChange: e => {
                 const file = e.target.files[0];
                 if (!file) return;
-                if (!window.confirm("Import will REPLACE all current patients and intakes. Continue?")) return;
+                if (!window.confirm("Import will REPLACE all current patients and intakes, and your custom Admin entries if the backup contains any. Continue?")) return;
                 importJSON(file, onImport);
                 e.target.value = "";
               }
@@ -4800,9 +4800,9 @@ function LanguageSelector({ onSelect }) {
   },
     React.createElement('div', {style:{fontSize:56,marginBottom:8}}, "\u9488"),
     React.createElement('h1', {style:{color:"var(--gold)",fontSize:28,fontWeight:700,
-      letterSpacing:".04em",margin:"0 0 4px"}}, "AAIDA"),
-    React.createElement('div', {style:{color:"var(--muted)",fontSize:13,marginBottom:32,
-      letterSpacing:".06em"}}, "Acupuncture AI Diagnosis Assistant"),
+      letterSpacing:".04em",margin:"0 0 32px"}}, "AAIDA ",
+      React.createElement('span', {style:{display:"block",color:"var(--muted)",fontSize:13,fontWeight:400,
+        letterSpacing:".06em",marginTop:4}}, "Acupuncture AI Diagnosis Assistant")),
     React.createElement('p', {style:{color:"#c9b98f",fontSize:13,lineHeight:1.6,maxWidth:440,
       margin:"-20px 0 28px"}}, ({
         EN:"A free, open-source TCM clinical assistant for students and practitioners: find TCM patterns from symptoms, get acupuncture point protocols and print clinical reports.",
@@ -4838,7 +4838,14 @@ function LanguageSelector({ onSelect }) {
       style:{marginTop:28,padding:"14px 40px",borderRadius:12,background:"var(--gold)",
         color:"#fff",border:"none",fontSize:18,fontWeight:700,cursor:"pointer",
         letterSpacing:".04em",boxShadow:"0 2px 16px rgba(212,185,106,.6)"}
-    }, lbl("continueBtn"))
+    }, lbl("continueBtn")),
+    // Leads to the static #about section in the HTML page
+    React.createElement('a', {href:"#about",style:{marginTop:24,color:"#c9b98f",fontSize:13}}, ({
+        EN:"About AAIDA and FAQ ↓",
+        VN:"Giới thiệu và câu hỏi thường gặp (tiếng Anh) ↓",
+        FR:"À propos et FAQ (en anglais) ↓",
+        ZH:"关于 AAIDA 与常见问题（英文）↓"
+      })[chosen])
   );
 }
 
@@ -4850,6 +4857,11 @@ function App() {
   const [lang, setLang]     = useState(null);  // always start at Welcome/Language page
 
   // ── ALL hooks must be declared before any early return ────────────────────
+  // The About/FAQ section belongs to the welcome screen only
+  React.useLayoutEffect(function(){
+    document.body.classList.toggle("welcome", !lang);
+    if (lang) window.scrollTo(0, 0);
+  }, [lang]);
   // Dismiss splash once lang is confirmed and App renders the main UI
   useEffect(function(){
     if (lang) {
@@ -5045,7 +5057,7 @@ function App() {
           )
           , !top&&tab==="admin" && React.createElement(Admin, { userDB: userDB, onSaveUserDB: persistUDB,})
           , !top&&tab==="settings" && (
-            React.createElement(Settings, { store: store,
+            React.createElement(Settings, { store: store, userDB: userDB,
               onClear: ()=>{ try { localStorage.removeItem(INTAKE_DRAFT_KEY); } catch {} persist({patients:[],intakes:[],nPID:1001,nIID:1}); },
               onImport: data => {
                 const maxPID = data.patients.reduce((m,p) => Math.max(m, p.id||0), 1000);
@@ -5056,6 +5068,11 @@ function App() {
                   nPID: maxPID + 1,
                   nIID: maxIID + 1
                 });
+                // Older backups have no Admin entries: keep the current ones then
+                const u = data.userDB || {};
+                const list = k => Array.isArray(u[k]) ? u[k] : [];
+                const admin = { findings: list("findings"), sPatterns: list("sPatterns"), patternFindings: list("patternFindings") };
+                if (Object.values(admin).some(a => a.length)) persistUDB(admin);
                 alert(`Imported ${data.patients.length} patient(s) and ${data.intakes.length} intake(s).`);
               },
             })

@@ -8,33 +8,150 @@
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"/>
   <meta name="apple-mobile-web-app-title" content="AAIDA"/>
   <meta name="theme-color" content="#1a1208"/>
-  <title>AAIDA — Free TCM Pattern Diagnosis &amp; Acupuncture Tool</title>
+  <title>AAIDA: Free Acupuncture &amp; TCM AI Diagnosis Assistant</title>
   <!-- SEO (search engines and link previews) -->
-  <meta name="description" content="Free, open-source TCM clinical assistant: find patterns from symptoms, get acupuncture point protocols and patient reports. English, Vietnamese, French, Chinese."/>
-  <link rel="canonical" href="https://aaida-tcm.netlify.app/"/>
+  <meta name="description" content="Free browser tool for acupuncturists: enter symptoms, tongue and pulse to see ranked TCM patterns and suggested acupuncture points. No account needed."/>
+  <link rel="canonical" href="https://aaida.tranzenstudio.com/"/>
   <meta name="robots" content="index, follow"/>
-  <!-- Google Search Console: replace this comment with the verification tag Google gives you,
-       e.g. <meta name="google-site-verification" content="XXXXXXXX"/> -->
+  <!-- The site address appears here, in robots.txt and in sitemap.xml.
+       To change it everywhere at once: node tools/set-site-address.js https://new.address -->
   <meta property="og:type" content="website"/>
   <meta property="og:site_name" content="AAIDA"/>
-  <meta property="og:title" content="AAIDA — Free TCM Pattern Diagnosis &amp; Acupuncture Tool"/>
-  <meta property="og:description" content="Free, open-source TCM clinical assistant: find patterns from symptoms, get acupuncture point protocols and patient reports. English, Vietnamese, French, Chinese."/>
-  <meta property="og:url" content="https://aaida-tcm.netlify.app/"/>
+  <meta property="og:title" content="AAIDA: Free Acupuncture &amp; TCM AI Diagnosis Assistant"/>
+  <meta property="og:description" content="Free browser tool for acupuncturists: enter symptoms, tongue and pulse to see ranked TCM patterns and suggested acupuncture points. No account needed."/>
+  <meta property="og:url" content="https://aaida.tranzenstudio.com/"/>
   <meta name="twitter:card" content="summary"/>
   <script type="application/ld+json">
-  {
-    "@context": "https://schema.org",
-    "@type": "WebApplication",
-    "name": "AAIDA — Acupuncture AI Diagnosis Assistant",
-    "url": "https://aaida-tcm.netlify.app/",
-    "description": "Free, open-source TCM clinical assistant: find patterns from symptoms, get acupuncture point protocols and patient reports. English, Vietnamese, French, Chinese.",
-    "applicationCategory": "HealthApplication",
-    "operatingSystem": "Any (web browser)",
-    "inLanguage": ["en", "vi", "fr", "zh"],
-    "isAccessibleForFree": true,
-    "license": "https://opensource.org/licenses/MIT",
-    "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" }
-  }
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebSite",
+      "@id": "https://aaida.tranzenstudio.com/#website",
+      "name": "AAIDA",
+      "alternateName": "AAIDA: Acupuncture AI Diagnosis Assistant",
+      "url": "https://aaida.tranzenstudio.com/"
+    },
+    {
+      "@type": "WebApplication",
+      "@id": "https://aaida.tranzenstudio.com/#app",
+      "name": "AAIDA",
+      "alternateName": "Acupuncture AI Diagnosis Assistant",
+      "url": "https://aaida.tranzenstudio.com/",
+      "description": "Free browser tool for acupuncturists: enter symptoms, tongue and pulse to see ranked TCM patterns and suggested acupuncture points. No account needed.",
+      "applicationCategory": "HealthApplication",
+      "operatingSystem": "Any (web browser)",
+      "browserRequirements": "Requires JavaScript",
+      "inLanguage": [
+        "en",
+        "vi",
+        "fr",
+        "zh-Hans"
+      ],
+      "isAccessibleForFree": true,
+      "featureList": [
+        "Ranks 107 TCM patterns from symptoms, tongue and pulse",
+        "Suggests acupuncture points from 1,078 symptomatic protocols",
+        "Printable patient report",
+        "Patient records stay on the practitioner's device",
+        "Works offline after the first visit"
+      ],
+      "audience": {
+        "@type": "Audience",
+        "audienceType": "Acupuncturists, TCM practitioners and supervised TCM students"
+      },
+      "author": {
+        "@type": "Person",
+        "name": "Viet Tran"
+      },
+      "license": "https://opensource.org/licenses/MIT",
+      "sameAs": "https://github.com/vtrantranzen/aaida-project",
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "USD"
+      }
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://aaida.tranzenstudio.com/#faq",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Who is AAIDA for?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Licensed or certified acupuncturists and Traditional Chinese Medicine (TCM) practitioners, and TCM students working under the direct supervision of a qualified practitioner. It is not a self-diagnosis tool for patients."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How does AAIDA suggest a TCM pattern?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "You record the chief complaint, symptoms, tongue and pulse. AAIDA compares those findings with the ones listed for each of its 107 TCM patterns, gives stronger findings more weight, and ranks the patterns by how well they match. You then choose the root and branch patterns yourself."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Is AAIDA a chatbot like ChatGPT?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. AAIDA does not write its answers with a chatbot or a generative AI model. It scores your findings against its database using fixed rules, so the same findings give the same ranking each time."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Does AAIDA suggest acupuncture points?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. It suggests points for the patterns you select and for the patient's main complaints, drawing on 1,078 symptomatic protocols. You can add or remove any point before you save the final plan."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Where is patient data stored?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "In your own browser, on your own device. AAIDA has no account and no patient database on a server, and it does not send patient records anywhere. Because the records exist only on your device, export a backup regularly from the Settings screen."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Is AAIDA really free?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. There is no subscription and no advertising. AAIDA is open source under the MIT License, so schools, clinics and developers can also use, adapt and share it."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Which languages does AAIDA support?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "English, Vietnamese, French and Simplified Chinese. You can type a complaint and read the results in any of the four."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Does AAIDA work offline and on a phone?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. It runs in a modern browser on a phone, tablet or computer, with nothing to install. After one online visit it also opens without an internet connection."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Can AAIDA replace a practitioner's diagnosis?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. AAIDA is an educational and decision-support aid, and its suggestions are not medical advice. The practitioner remains solely responsible for the diagnosis and the treatment."
+          }
+        }
+      ]
+    }
+  ]
+}
   </script>
   <link rel="preconnect" href="https://fonts.googleapis.com"/>
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
@@ -66,31 +183,84 @@
     #enter-btn:hover{background:#b5872a;color:#1a1208}
     #splash-version{color:#2a2010;font-size:10px;letter-spacing:.1em;
       text-transform:uppercase;margin-top:16px;display:none}
+    /* About + FAQ: sits under the welcome screen, hidden once the app is entered */
+    #about{display:none}
+    body.welcome,body.welcome #root{height:auto}
+    /* the app's own colours load only after this screen; without these its text is black on brown */
+    body.welcome #root{--gold:#d4a94a;--muted:#c9b98f;color:#d4a94a}
+    body.welcome #about{display:block;background:#faf7f2;color:#1a1208;padding:56px 24px 72px;
+      font-family:'Noto Sans',system-ui,sans-serif;font-size:16px;line-height:1.7}
+    #about .in{max-width:680px;margin:0 auto}
+    #about h2{font-family:'Noto Serif',Georgia,serif;font-size:26px;line-height:1.3;margin:0 0 16px}
+    #about h2:not(:first-child){margin-top:48px}
+    #about h3{font-size:17px;line-height:1.4;margin:26px 0 6px}
+    #about p,#about ol,#about ul{margin:0 0 14px}
+    #about ol,#about ul{padding-left:24px}
+    #about li{margin-bottom:6px}
+    #about a{color:#8a6420}
+    #about .note{border-top:1px solid #ddd4c0;margin-top:40px;padding-top:20px;font-size:14px;color:#6b6050}
   </style>
 
   <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
 </head>
-<body>
+<body class="welcome">
 
 <noscript>
-  <div style="max-width:640px;margin:40px auto;padding:0 20px;font-family:Georgia,serif;color:#3d2e14">
-    <h1>AAIDA — Acupuncture AI Diagnosis Assistant</h1>
-    <p>AAIDA is a free, open-source Traditional Chinese Medicine (TCM) clinical assistant for students and practitioners. Enter a patient's symptoms to find likely TCM patterns, then get acupuncture point protocols and a printable clinical report. Available in English, Tiếng Việt, Français and 中文.</p>
-    <p>107 patterns · 1078 symptomatic protocols · 198 findings. Please enable JavaScript to use the app.</p>
-  </div>
+  <style>#splash{display:none!important}</style>
+  <p style="padding:20px;text-align:center">AAIDA needs JavaScript to run. Please turn it on to use the app.</p>
 </noscript>
 <div id="splash">
   <div class="ch">针</div>
   <h1>AAIDA</h1>
   <p class="sub">Acupuncture AI Diagnosis Assistant</p>
   <p class="tagline">Traditional Chinese Medicine · Clinical Support</p>
-  <p class="intro">AAIDA is a free, open-source Traditional Chinese Medicine (TCM) clinical assistant for students and practitioners. Enter a patient's symptoms to find likely TCM patterns, then get acupuncture point protocols and a printable clinical report. Available in English, Tiếng Việt, Français and 中文.</p>
+  <p class="intro">A free, open-source assistant for acupuncturists and TCM students: enter symptoms, tongue and pulse to see matching TCM patterns and suggested acupuncture points.</p>
   <div id="splash-loading" class="bar"><i></i></div>
   <button id="enter-btn" onclick="enterApp()">Enter</button>
   <p id="splash-version">107 patterns · 1078 symptomatic protocols · 198 findings</p>
 </div>
 
 <div id="root"></div>
+
+<!-- Plain HTML on purpose: search engines can read it without running the app.
+     The FAQ answers are repeated in the structured data in <head>; change both together. -->
+<section id="about" lang="en">
+ <div class="in">
+  <h2>A free TCM pattern diagnosis assistant for acupuncturists</h2>
+  <p>AAIDA, the Acupuncture AI Diagnosis Assistant, helps acupuncturists and Traditional Chinese Medicine (TCM) practitioners work through pattern differentiation. You enter what you find in the consultation. AAIDA shows which TCM patterns match best and suggests acupuncture points for you to accept, change or reject.</p>
+  <p>It includes 107 TCM patterns, 198 clinical findings and 1,078 symptomatic protocols, in English, Vietnamese, French and Simplified Chinese.</p>
+
+  <h2>How it works</h2>
+  <ol>
+   <li><strong>Record the consultation:</strong> chief complaint, symptoms, tongue and pulse.</li>
+   <li><strong>Review the ranked patterns</strong> and choose the root and branch patterns.</li>
+   <li><strong>Adjust the suggested points</strong> and add your own notes.</li>
+   <li><strong>Save the plan</strong> and print a report or keep it as a PDF.</li>
+  </ol>
+
+  <h2>Frequently asked questions</h2>
+  <h3>Who is AAIDA for?</h3>
+  <p>Licensed or certified acupuncturists and Traditional Chinese Medicine (TCM) practitioners, and TCM students working under the direct supervision of a qualified practitioner. It is not a self-diagnosis tool for patients.</p>
+  <h3>How does AAIDA suggest a TCM pattern?</h3>
+  <p>You record the chief complaint, symptoms, tongue and pulse. AAIDA compares those findings with the ones listed for each of its 107 TCM patterns, gives stronger findings more weight, and ranks the patterns by how well they match. You then choose the root and branch patterns yourself.</p>
+  <h3>Is AAIDA a chatbot like ChatGPT?</h3>
+  <p>No. AAIDA does not write its answers with a chatbot or a generative AI model. It scores your findings against its database using fixed rules, so the same findings give the same ranking each time.</p>
+  <h3>Does AAIDA suggest acupuncture points?</h3>
+  <p>Yes. It suggests points for the patterns you select and for the patient's main complaints, drawing on 1,078 symptomatic protocols. You can add or remove any point before you save the final plan.</p>
+  <h3>Where is patient data stored?</h3>
+  <p>In your own browser, on your own device. AAIDA has no account and no patient database on a server, and it does not send patient records anywhere. Because the records exist only on your device, export a backup regularly from the Settings screen.</p>
+  <h3>Is AAIDA really free?</h3>
+  <p>Yes. There is no subscription and no advertising. AAIDA is open source under the MIT License, so schools, clinics and developers can also use, adapt and share it.</p>
+  <h3>Which languages does AAIDA support?</h3>
+  <p>English, Vietnamese, French and Simplified Chinese. You can type a complaint and read the results in any of the four.</p>
+  <h3>Does AAIDA work offline and on a phone?</h3>
+  <p>Yes. It runs in a modern browser on a phone, tablet or computer, with nothing to install. After one online visit it also opens without an internet connection.</p>
+  <h3>Can AAIDA replace a practitioner's diagnosis?</h3>
+  <p>No. AAIDA is an educational and decision-support aid, and its suggestions are not medical advice. The practitioner remains solely responsible for the diagnosis and the treatment.</p>
+
+  <p class="note">Created by Viet Tran. The <a href="https://github.com/vtrantranzen/aaida-project">source code is on GitHub</a>, where you can also report a mistake or suggest an improvement.</p>
+ </div>
+</section>
 
 <!-- React + ReactDOM: fully inlined, zero CDN dependency -->
 <script>
@@ -4387,9 +4557,9 @@ function downloadFile(filename, content, mimeType) {
   document.body.removeChild(a); URL.revokeObjectURL(url);
 }
 
-function exportJSON(store) {
+function exportJSON(store, userDB) {
   const ts   = new Date().toISOString().slice(0,10);
-  const data = { exportDate: ts, version: "MVP05", patients: store.patients, intakes: store.intakes };
+  const data = { exportDate: ts, version: "MVP05", patients: store.patients, intakes: store.intakes, userDB };
   downloadFile(`AAIDA_Backup_${ts}.json`, JSON.stringify(data, null, 2), 'application/json');
 }
 
@@ -4497,7 +4667,7 @@ function exportExcel(store) {
   }
 }
 
-function Settings({ store, onClear, onImport }) {
+function Settings({ store, userDB, onClear, onImport }) {
   const [showDisclaimer, setShowDisclaimer] = useState(false);
   return (
     React.createElement('div', { className: "fu",}
@@ -4615,8 +4785,8 @@ function Settings({ store, onClear, onImport }) {
         , React.createElement('div', { className: "card-hd", style:{marginTop:8,marginBottom:6}}, React.createElement('span', { className: "pip",}), t("backupRestore") )
         , React.createElement('div', { style:{display:"flex",gap:8,flexWrap:"wrap",marginBottom:12}},
           React.createElement('button', { className: "btn btn-primary btn-sm",
-            onClick: ()=>exportJSON(store),
-            title:"Download a full JSON backup of all patients and intakes"
+            onClick: ()=>exportJSON(store, userDB),
+            title:"Download a full JSON backup of all patients, intakes and custom Admin entries"
           }, t("exportJSON")),
           React.createElement('label', { className: "btn btn-primary btn-sm",
             style:{cursor:"pointer",margin:0},
@@ -4627,7 +4797,7 @@ function Settings({ store, onClear, onImport }) {
               onChange: e => {
                 const file = e.target.files[0];
                 if (!file) return;
-                if (!window.confirm("Import will REPLACE all current patients and intakes. Continue?")) return;
+                if (!window.confirm("Import will REPLACE all current patients and intakes, and your custom Admin entries if the backup contains any. Continue?")) return;
                 importJSON(file, onImport);
                 e.target.value = "";
               }
@@ -4932,9 +5102,9 @@ function LanguageSelector({ onSelect }) {
   },
     React.createElement('div', {style:{fontSize:56,marginBottom:8}}, "\u9488"),
     React.createElement('h1', {style:{color:"var(--gold)",fontSize:28,fontWeight:700,
-      letterSpacing:".04em",margin:"0 0 4px"}}, "AAIDA"),
-    React.createElement('div', {style:{color:"var(--muted)",fontSize:13,marginBottom:32,
-      letterSpacing:".06em"}}, "Acupuncture AI Diagnosis Assistant"),
+      letterSpacing:".04em",margin:"0 0 32px"}}, "AAIDA ",
+      React.createElement('span', {style:{display:"block",color:"var(--muted)",fontSize:13,fontWeight:400,
+        letterSpacing:".06em",marginTop:4}}, "Acupuncture AI Diagnosis Assistant")),
     React.createElement('p', {style:{color:"#c9b98f",fontSize:13,lineHeight:1.6,maxWidth:440,
       margin:"-20px 0 28px"}}, ({
         EN:"A free, open-source TCM clinical assistant for students and practitioners: find TCM patterns from symptoms, get acupuncture point protocols and print clinical reports.",
@@ -4970,7 +5140,14 @@ function LanguageSelector({ onSelect }) {
       style:{marginTop:28,padding:"14px 40px",borderRadius:12,background:"var(--gold)",
         color:"#fff",border:"none",fontSize:18,fontWeight:700,cursor:"pointer",
         letterSpacing:".04em",boxShadow:"0 2px 16px rgba(212,185,106,.6)"}
-    }, lbl("continueBtn"))
+    }, lbl("continueBtn")),
+    // Leads to the static #about section in the HTML page
+    React.createElement('a', {href:"#about",style:{marginTop:24,color:"#c9b98f",fontSize:13}}, ({
+        EN:"About AAIDA and FAQ ↓",
+        VN:"Giới thiệu và câu hỏi thường gặp (tiếng Anh) ↓",
+        FR:"À propos et FAQ (en anglais) ↓",
+        ZH:"关于 AAIDA 与常见问题（英文）↓"
+      })[chosen])
   );
 }
 
@@ -4982,6 +5159,11 @@ function App() {
   const [lang, setLang]     = useState(null);  // always start at Welcome/Language page
 
   // ── ALL hooks must be declared before any early return ────────────────────
+  // The About/FAQ section belongs to the welcome screen only
+  React.useLayoutEffect(function(){
+    document.body.classList.toggle("welcome", !lang);
+    if (lang) window.scrollTo(0, 0);
+  }, [lang]);
   // Dismiss splash once lang is confirmed and App renders the main UI
   useEffect(function(){
     if (lang) {
@@ -5177,7 +5359,7 @@ function App() {
           )
           , !top&&tab==="admin" && React.createElement(Admin, { userDB: userDB, onSaveUserDB: persistUDB,})
           , !top&&tab==="settings" && (
-            React.createElement(Settings, { store: store,
+            React.createElement(Settings, { store: store, userDB: userDB,
               onClear: ()=>{ try { localStorage.removeItem(INTAKE_DRAFT_KEY); } catch {} persist({patients:[],intakes:[],nPID:1001,nIID:1}); },
               onImport: data => {
                 const maxPID = data.patients.reduce((m,p) => Math.max(m, p.id||0), 1000);
@@ -5188,6 +5370,11 @@ function App() {
                   nPID: maxPID + 1,
                   nIID: maxIID + 1
                 });
+                // Older backups have no Admin entries: keep the current ones then
+                const u = data.userDB || {};
+                const list = k => Array.isArray(u[k]) ? u[k] : [];
+                const admin = { findings: list("findings"), sPatterns: list("sPatterns"), patternFindings: list("patternFindings") };
+                if (Object.values(admin).some(a => a.length)) persistUDB(admin);
                 alert(`Imported ${data.patients.length} patient(s) and ${data.intakes.length} intake(s).`);
               },
             })

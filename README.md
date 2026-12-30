@@ -26,7 +26,7 @@ AAIDA — 针灸 AI 辅助诊断系统是一个根据 MIT 许可证发布的 100
 
 **Free · Multilingual · Open Educational Tool for TCM**
 
-🌐 **Live app:** https://aaida-tcm.netlify.app
+🌐 **Live app:** https://aaida.tranzenstudio.com
 
 ---
 
@@ -63,7 +63,7 @@ their own clinical judgment.
 ## How to Use
 
 **Option 1 — Use the live app:**
-Simply visit https://aaida-tcm.netlify.app
+Simply visit https://aaida.tranzenstudio.com
 
 **Option 2 — Run locally:**
 Download `AAIDA_MVP06_2026-06-15.html` and open it 
@@ -123,4 +123,4 @@ MIT License — free to use, modify, and distribute with attribution.
 
 **Created by:** Viet Tran · 2026  
 **Contact:** via GitHub Issues  
-**Deployment:** https://aaida-tcm.netlify.app
+**Deployment:** https://aaida.tranzenstudio.com
