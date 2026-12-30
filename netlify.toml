@@ -3,8 +3,10 @@
   publish = "."
   command = ""
 
-# Serve the app at the site root
+# Serve the app at the site root.
+# force: without it, a file named index.html (any capitals) would be served instead.
 [[redirects]]
   from = "/"
   to = "/AAIDA_MVP06_2026-06-15.html"
   status = 200
+  force = true

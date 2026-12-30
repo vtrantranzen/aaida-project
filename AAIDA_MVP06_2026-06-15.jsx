@@ -4800,9 +4800,9 @@ function LanguageSelector({ onSelect }) {
   },
     React.createElement('div', {style:{fontSize:56,marginBottom:8}}, "\u9488"),
     React.createElement('h1', {style:{color:"var(--gold)",fontSize:28,fontWeight:700,
-      letterSpacing:".04em",margin:"0 0 4px"}}, "AAIDA"),
-    React.createElement('div', {style:{color:"var(--muted)",fontSize:13,marginBottom:32,
-      letterSpacing:".06em"}}, "Acupuncture AI Diagnosis Assistant"),
+      letterSpacing:".04em",margin:"0 0 32px"}}, "AAIDA ",
+      React.createElement('span', {style:{display:"block",color:"var(--muted)",fontSize:13,fontWeight:400,
+        letterSpacing:".06em",marginTop:4}}, "Acupuncture AI Diagnosis Assistant")),
     React.createElement('p', {style:{color:"#c9b98f",fontSize:13,lineHeight:1.6,maxWidth:440,
       margin:"-20px 0 28px"}}, ({
         EN:"A free, open-source TCM clinical assistant for students and practitioners: find TCM patterns from symptoms, get acupuncture point protocols and print clinical reports.",
@@ -4838,7 +4838,14 @@ function LanguageSelector({ onSelect }) {
       style:{marginTop:28,padding:"14px 40px",borderRadius:12,background:"var(--gold)",
         color:"#fff",border:"none",fontSize:18,fontWeight:700,cursor:"pointer",
         letterSpacing:".04em",boxShadow:"0 2px 16px rgba(212,185,106,.6)"}
-    }, lbl("continueBtn"))
+    }, lbl("continueBtn")),
+    // Leads to the static #about section in the HTML page
+    React.createElement('a', {href:"#about",style:{marginTop:24,color:"#c9b98f",fontSize:13}}, ({
+        EN:"About AAIDA and FAQ ↓",
+        VN:"Giới thiệu và câu hỏi thường gặp (tiếng Anh) ↓",
+        FR:"À propos et FAQ (en anglais) ↓",
+        ZH:"关于 AAIDA 与常见问题（英文）↓"
+      })[chosen])
   );
 }
 
@@ -4850,6 +4857,11 @@ function App() {
   const [lang, setLang]     = useState(null);  // always start at Welcome/Language page
 
   // ── ALL hooks must be declared before any early return ────────────────────
+  // The About/FAQ section belongs to the welcome screen only
+  React.useLayoutEffect(function(){
+    document.body.classList.toggle("welcome", !lang);
+    if (lang) window.scrollTo(0, 0);
+  }, [lang]);
   // Dismiss splash once lang is confirmed and App renders the main UI
   useEffect(function(){
     if (lang) {
