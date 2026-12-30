@@ -18,7 +18,7 @@
  * Single-file PWA — bundle via esbuild after JSX compilation
  * 
  * © 2026 Viet Tran — Free for educational use
- * aaida-tcm.netlify.app
+ * aaida.tranzenstudio.com
  */
 
 // ═══════════════════════════════════════════════════════════════════════════
