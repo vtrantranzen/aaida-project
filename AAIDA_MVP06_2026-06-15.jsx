@@ -4255,9 +4255,9 @@ function downloadFile(filename, content, mimeType) {
   document.body.removeChild(a); URL.revokeObjectURL(url);
 }
 
-function exportJSON(store) {
+function exportJSON(store, userDB) {
   const ts   = new Date().toISOString().slice(0,10);
-  const data = { exportDate: ts, version: "MVP05", patients: store.patients, intakes: store.intakes };
+  const data = { exportDate: ts, version: "MVP05", patients: store.patients, intakes: store.intakes, userDB };
   downloadFile(`AAIDA_Backup_${ts}.json`, JSON.stringify(data, null, 2), 'application/json');
 }
 
@@ -4365,7 +4365,7 @@ function exportExcel(store) {
   }
 }
 
-function Settings({ store, onClear, onImport }) {
+function Settings({ store, userDB, onClear, onImport }) {
   const [showDisclaimer, setShowDisclaimer] = useState(false);
   return (
     React.createElement('div', { className: "fu",}
@@ -4483,8 +4483,8 @@ function Settings({ store, onClear, onImport }) {
         , React.createElement('div', { className: "card-hd", style:{marginTop:8,marginBottom:6}}, React.createElement('span', { className: "pip",}), t("backupRestore") )
         , React.createElement('div', { style:{display:"flex",gap:8,flexWrap:"wrap",marginBottom:12}},
           React.createElement('button', { className: "btn btn-primary btn-sm",
-            onClick: ()=>exportJSON(store),
-            title:"Download a full JSON backup of all patients and intakes"
+            onClick: ()=>exportJSON(store, userDB),
+            title:"Download a full JSON backup of all patients, intakes and custom Admin entries"
           }, t("exportJSON")),
           React.createElement('label', { className: "btn btn-primary btn-sm",
             style:{cursor:"pointer",margin:0},
@@ -4495,7 +4495,7 @@ function Settings({ store, onClear, onImport }) {
               onChange: e => {
                 const file = e.target.files[0];
                 if (!file) return;
-                if (!window.confirm("Import will REPLACE all current patients and intakes. Continue?")) return;
+                if (!window.confirm("Import will REPLACE all current patients and intakes, and your custom Admin entries if the backup contains any. Continue?")) return;
                 importJSON(file, onImport);
                 e.target.value = "";
               }
@@ -5057,7 +5057,7 @@ function App() {
           )
           , !top&&tab==="admin" && React.createElement(Admin, { userDB: userDB, onSaveUserDB: persistUDB,})
           , !top&&tab==="settings" && (
-            React.createElement(Settings, { store: store,
+            React.createElement(Settings, { store: store, userDB: userDB,
               onClear: ()=>{ try { localStorage.removeItem(INTAKE_DRAFT_KEY); } catch {} persist({patients:[],intakes:[],nPID:1001,nIID:1}); },
               onImport: data => {
                 const maxPID = data.patients.reduce((m,p) => Math.max(m, p.id||0), 1000);
@@ -5068,6 +5068,11 @@ function App() {
                   nPID: maxPID + 1,
                   nIID: maxIID + 1
                 });
+                // Older backups have no Admin entries: keep the current ones then
+                const u = data.userDB || {};
+                const list = k => Array.isArray(u[k]) ? u[k] : [];
+                const admin = { findings: list("findings"), sPatterns: list("sPatterns"), patternFindings: list("patternFindings") };
+                if (Object.values(admin).some(a => a.length)) persistUDB(admin);
                 alert(`Imported ${data.patients.length} patient(s) and ${data.intakes.length} intake(s).`);
               },
             })
